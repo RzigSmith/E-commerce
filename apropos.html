@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos — Boréal</title>
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- En-tête (Header) -->
+    <header>
+        <div>
+            <a href="index.html" class="logo">
+                <span class="logo-box">B</span>
+                <span>Boréal</span>
+            </a>
+        </div>
+        <div class="navlink">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="Boutique.html">Boutique</a></li>
+                <li class="active"><a href="apropos.html">À propos</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="header-right">
+            <div class="Navinput">
+                <input type="search" placeholder="Rechercher...">
+            </div>
+            <div class="panierIcon">
+                <i></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu À propos -->
+    <section class="about-container">
+        <div class="about-header">
+            <h2>Notre Histoire</h2>
+            <p>« Créer des vêtements intemporels qui traversent les époques et résistent à l'épreuve du temps. »</p>
+        </div>
+
+        <!-- Section 1 : La Vision -->
+        <div class="about-section">
+            <div class="about-text">
+                <h3>Une élégance intemporelle</h3>
+                <p>Fondée en 2026, Boréal est née d'un désir de simplicité et de durabilité. Dans un monde dominé par la mode éphémère, nous avons choisi de prendre le contre-pied : concevoir des vêtements essentiels, à l'élégance discrète et au tombé parfait.</p>
+                <p>Chaque pièce de notre collection est dessinée dans notre studio parisien, avec une attention obsessionnelle portée aux proportions, à la coupe et au confort.</p>
+            </div>
+            <div class="about-img">
+                <img src="assets/img/blazer-marine.png" alt="Notre studio de design">
+            </div>
+        </div>
+
+        <!-- Section 2 : Matières et Ateliers -->
+        <div class="about-section">
+            <div class="about-text">
+                <h3>Des matières nobles, une confection éthique</h3>
+                <p>La qualité d'un vêtement dépend avant tout des fils qui le composent. Nous sélectionnons rigoureusement nos matières : laine vierge italienne, popeline de coton double retors et denim selvedge japonais authentique.</p>
+                <p>Tous nos vêtements sont confectionnés dans des ateliers familiaux certifiés en Europe, où le savoir-faire se transmet de génération en génération. Nous garantissons des conditions de travail dignes et une rémunération juste pour tous les artisans qui participent à notre aventure.</p>
+            </div>
+            <div class="about-img">
+                <img src="assets/img/chemise-rayee.png" alt="Nos ateliers de couture">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-quote">
+            <p>Le mot de la maison</p>
+            <h3>« Nous croyons à des vêtements que l'on garde dix ans, pas dix lavages. »</h3>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <span class="logo-box">B</span>
+                    <span>Boréal</span>
+                </a>
+                <p>Vêtements intemporels, taillés pour durer. Élégance discrète, confection responsable.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Boutique</h4>
+                <ul>
+                    <li><a href="Boutique.html?filter=nouveautes">Nouveautés</a></li>
+                    <li><a href="Boutique.html?filter=hauts">Hauts</a></li>
+                    <li><a href="Boutique.html?filter=vestes">Vestes</a></li>
+                    <li><a href="Boutique.html?filter=pantalons">Pantalons</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Maison</h4>
+                <ul>
+                    <li><a href="apropos.html">À propos</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="#">Livraison & Retours</a></li>
+                    <li><a href="#">CGV</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Les nouveautés et offres privées, une fois par mois.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+                    <input type="email" placeholder="Votre adresse email" required>
+                    <button type="submit">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Boréal — Tous droits réservés.</p>
+            <p>Créé avec élégance</p>
+        </div>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+</body>
+
+</html>

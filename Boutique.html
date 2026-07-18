@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique — Boréal</title>
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- En-tête (Header) -->
+    <header>
+        <div>
+            <a href="index.html" class="logo">
+                <span class="logo-box">B</span>
+                <span>Boréal</span>
+            </a>
+        </div>
+        <div class="navlink">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li class="active"><a href="Boutique.html">Boutique</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="header-right">
+            <div class="Navinput">
+                <input type="search" placeholder="Rechercher...">
+            </div>
+            <div class="panierIcon">
+                <i></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bannière Boutique -->
+    <section class="boutique-hero">
+        <h3>Collection</h3>
+        <h2>Boutique</h2>
+        <p>Pièces essentielles, taillées dans des matières nobles. Une garde-robe pensée pour durer.</p>
+    </section>
+
+    <!-- Contenu Boutique (Filtres et Produits) -->
+    <section class="boutique-content">
+        <!-- Barre de filtres -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-category="tous">Tous</button>
+            <button class="filter-btn" data-category="hauts">Hauts</button>
+            <button class="filter-btn" data-category="vestes">Vestes</button>
+            <button class="filter-btn" data-category="pantalons">Pantalons</button>
+        </div>
+
+        <!-- Grille des produits -->
+        <div class="products-grid" id="boutique-products-grid">
+            <!-- Injecté par JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-quote">
+            <p>Le mot de la maison</p>
+            <h3>« Nous croyons à des vêtements que l'on garde dix ans, pas dix lavages. »</h3>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <span class="logo-box">B</span>
+                    <span>Boréal</span>
+                </a>
+                <p>Vêtements intemporels, taillés pour durer. Élégance discrète, confection responsable.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Boutique</h4>
+                <ul>
+                    <li><a href="Boutique.html?filter=nouveautes">Nouveautés</a></li>
+                    <li><a href="Boutique.html?filter=hauts">Hauts</a></li>
+                    <li><a href="Boutique.html?filter=vestes">Vestes</a></li>
+                    <li><a href="Boutique.html?filter=pantalons">Pantalons</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Maison</h4>
+                <ul>
+                    <li><a href="apropos.html">À propos</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="#">Livraison & Retours</a></li>
+                    <li><a href="#">CGV</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Les nouveautés et offres privées, une fois par mois.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+                    <input type="email" placeholder="Votre adresse email" required>
+                    <button type="submit">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Boréal — Tous droits réservés.</p>
+            <p>Créé avec élégance</p>
+        </div>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script>
+        // Logique de filtrage et d'affichage des produits
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('boutique-products-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            // Fonction pour afficher les produits filtrés
+            function displayProducts(category = 'tous') {
+                if (!grid || typeof products === 'undefined') return;
+
+                grid.innerHTML = '';
+
+                // Filtrer les produits
+                const filteredProducts = category === 'tous'
+                    ? products
+                    : products.filter(p => p.category === category);
+
+                if (filteredProducts.length === 0) {
+                    grid.innerHTML = '<p style="grid-column: span 4; text-align: center; color: var(--text-muted); padding: 40px 0;">Aucun produit ne correspond à cette catégorie.</p>';
+                    return;
+                }
+
+                // Injecter le HTML des produits
+                filteredProducts.forEach(product => {
+                    const productHtml = `
+                        <div class="product-item">
+                            <a href="produit.html?id=${product.id}">
+                                <div class="product-img-wrapper">
+                                    <img src="${product.image}" alt="${product.name}">
+                                </div>
+                            </a>
+                            <div class="product-label">
+                                <span class="product-category">${product.category}</span>
+                                <a href="produit.html?id=${product.id}">
+                                    <h3 class="product-title">${product.name}</h3>
+                                </a>
+                                <span class="product-price">${product.price} $</span>
+                            </div>
+                        </div>
+                    `;
+                    grid.insertAdjacentHTML('beforeend', productHtml);
+                });
+            }
+
+            // Gérer les clics sur les boutons de filtre
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // Retirer la classe active de tous les boutons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Ajouter la classe active au bouton cliqué
+                    e.target.classList.add('active');
+
+                    const category = e.target.getAttribute('data-category');
+                    displayProducts(category);
+                });
+            });
+
+            // Lire les paramètres de l'URL pour appliquer un filtre par défaut (ex: Boutique.html?filter=vestes)
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialFilter = urlParams.get('filter');
+
+            if (initialFilter) {
+                // Trouver le bouton correspondant
+                const matchingBtn = document.querySelector(`.filter-btn[data-category="${initialFilter}"]`);
+                if (matchingBtn) {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    matchingBtn.classList.add('active');
+                    displayProducts(initialFilter);
+                } else {
+                    displayProducts('tous');
+                }
+            } else {
+                displayProducts('tous');
+            }
+        });
+    </script>
+</body>
+
+</html>

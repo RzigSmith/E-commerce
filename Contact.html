@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Boréal</title>
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- En-tête (Header) -->
+    <header>
+        <div>
+            <a href="index.html" class="logo">
+                <span class="logo-box">B</span>
+                <span>Boréal</span>
+            </a>
+        </div>
+        <div class="navlink">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="Boutique.html">Boutique</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li class="active"><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="header-right">
+            <div class="Navinput">
+                <input type="search" placeholder="Rechercher...">
+            </div>
+            <div class="panierIcon">
+                <i></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu Contact -->
+    <section class="contact-container">
+        <!-- Informations de contact -->
+        <div class="contact-info">
+            <h2>Contactez-nous</h2>
+            <p>Notre équipe est à votre écoute pour toute question concernant nos collections, vos commandes en cours ou nos engagements éco-responsables.</p>
+
+            <div class="contact-details">
+                <div class="contact-detail-item">
+                    <div class="contact-detail-icon">📍</div>
+                    <div class="contact-detail-text">
+                        <h4>Notre Boutique</h4>
+                        <p>42 Rue de la paix, kinshasa</p>
+                    </div>
+                </div>
+                <div class="contact-detail-item">
+                    <div class="contact-detail-icon">✉️</div>
+                    <div class="contact-detail-text">
+                        <h4>Email</h4>
+                        <p>contact@boreal-atelier.com</p>
+                    </div>
+                </div>
+                <div class="contact-detail-item">
+                    <div class="contact-detail-icon">📞</div>
+                    <div class="contact-detail-text">
+                        <h4>Téléphone</h4>
+                        <p>+243854746601</p>
+                    </div>
+                </div>
+                <div class="contact-detail-item">
+                    <div class="contact-detail-icon">🕒</div>
+                    <div class="contact-detail-text">
+                        <h4>Heures d'ouverture</h4>
+                        <p>Du Lundi au Samedi : 10h00 - 19h00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulaire de contact -->
+        <div class="contact-form-container">
+            <h3>Envoyez un message</h3>
+            <form onsubmit="event.preventDefault(); alert('Votre message a bien été envoyé. Notre équipe vous répondra dans les plus brefs délais.'); this.reset();">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstname">Prénom</label>
+                        <input type="text" id="firstname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastname">Nom</label>
+                        <input type="text" id="lastname" required>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="email">Adresse Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="subject">Sujet</label>
+                    <input type="text" id="subject" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label for="message">Message</label>
+                    <textarea id="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Envoyer le message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-quote">
+            <p>Le mot de la maison</p>
+            <h3>« Nous croyons à des vêtements que l'on garde dix ans, pas dix lavages. »</h3>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <span class="logo-box">B</span>
+                    <span>Boréal</span>
+                </a>
+                <p>Vêtements intemporels, taillés pour durer. Élégance discrète, confection responsable.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Boutique</h4>
+                <ul>
+                    <li><a href="Boutique.html?filter=nouveautes">Nouveautés</a></li>
+                    <li><a href="Boutique.html?filter=hauts">Hauts</a></li>
+                    <li><a href="Boutique.html?filter=vestes">Vestes</a></li>
+                    <li><a href="Boutique.html?filter=pantalons">Pantalons</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Maison</h4>
+                <ul>
+                    <li><a href="apropos.html">À propos</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="#">Livraison & Retours</a></li>
+                    <li><a href="#">CGV</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Les nouveautés et offres privées, une fois par mois.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+                    <input type="email" placeholder="Votre adresse email" required>
+                    <button type="submit">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Boréal — Tous droits réservés.</p>
+            <p>Créé avec élégance</p>
+        </div>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+</body>
+
+</html>

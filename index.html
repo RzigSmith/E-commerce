@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil — Boréal</title>
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- En-tête (Header) -->
+    <header>
+        <div>
+            <a href="index.html" class="logo">
+                <span class="logo-box">B</span>
+                <span>Boréal</span>
+            </a>
+        </div>
+        <div class="navlink">
+            <ul>
+                <li class="active"><a href="index.html">Accueil</a></li>
+                <li><a href="Boutique.html">Boutique</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="header-right">
+            <div class="Navinput">
+                <input type="search" placeholder="Rechercher...">
+            </div>
+            <div class="panierIcon">
+                <!-- L'icône sac et le badge seront gérés par cart.js -->
+                <i></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Principale (Hero) -->
+    <section class="main">
+        <div class="sectionflexbox">
+            <div class="sectionMainWrite">
+                <p>COLLECTION AUTOMNE</p>
+                <div class="mainTitre">
+                    <h1>L'élégance, <i class="return">simplement.</i></h1>
+                </div>
+                <p>Des vêtements pensés pour durer : matières nobles, coupes intemporelles, confection responsable en ateliers.</p>
+                <a href="Boutique.html" class="hero-btn">Découvrir la collection</a>
+            </div>
+            <div class="hero-image-container">
+                <a href="produit.html?id=5" style="display: block; width: 100%; position: relative;">
+                    <img src="assets/img/main.png" alt="Collection Automne Boréal">
+                    <div class="hero-card">
+                        <span>Édition limitée</span>
+                        <strong>Manteau Laine Camel</strong>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Caractéristiques & Sélection -->
+    <section class="second">
+        <!-- Bannière d'avantages -->
+        <div class="trust-features">
+            <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <div class="feature-text">
+                    <h4>Livraison offerte</h4>
+                    <p>Dès 120$ partout dans le monde</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💳</div>
+                <div class="feature-text">
+                    <h4>Paiement sécurisé</h4>
+                    <p>Cartes, PayPal & Apple Pay</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✨</div>
+                <div class="feature-text">
+                    <h4>Confection éthique</h4>
+                    <p>Ateliers européens certifiés</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- En-tête Pièces Phares -->
+        <div class="selection-header">
+            <div>
+                <p>Sélection</p>
+                <h2>Pièces phares</h2>
+            </div>
+            <a href="Boutique.html">Tout voir &rarr;</a>
+        </div>
+
+        <!-- Grille de produits dynamique -->
+        <div class="products-grid" id="featured-grid">
+            <!-- Produits injectés par JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-quote">
+            <p>Le mot de la maison</p>
+            <h3>« Nous croyons à des vêtements que l'on garde dix ans, pas dix lavages. »</h3>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <span class="logo-box">B</span>
+                    <span>Boréal</span>
+                </a>
+                <p>Vêtements intemporels, taillés pour durer. Élégance discrète, confection responsable.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Boutique</h4>
+                <ul>
+                    <li><a href="Boutique.html?filter=nouveautes">Nouveautés</a></li>
+                    <li><a href="Boutique.html?filter=hauts">Hauts</a></li>
+                    <li><a href="Boutique.html?filter=vestes">Vestes</a></li>
+                    <li><a href="Boutique.html?filter=pantalons">Pantalons</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Maison</h4>
+                <ul>
+                    <li><a href="apropos.html">À propos</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="#">Livraison & Retours</a></li>
+                    <li><a href="#">CGV</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Les nouveautés et offres privées, une fois par mois.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+                    <input type="email" placeholder="Votre adresse email" required>
+                    <button type="submit">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Boréal — Tous droits réservés.</p>
+            <p>Créé avec élégance</p>
+        </div>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script>
+        // Remplissage dynamique des pièces phares au chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('featured-grid');
+            if (grid && typeof products !== 'undefined') {
+                // Afficher les 4 premiers produits du catalogue
+                const featuredProducts = products.slice(0, 4);
+                featuredProducts.forEach(product => {
+                    const productHtml = `
+                        <div class="product-item">
+                            <a href="produit.html?id=${product.id}">
+                                <div class="product-img-wrapper">
+                                    <img src="${product.image}" alt="${product.name}">
+                                </div>
+                            </a>
+                            <div class="product-label">
+                                <span class="product-category">${product.category}</span>
+                                <a href="produit.html?id=${product.id}">
+                                    <h3 class="product-title">${product.name}</h3>
+                                </a>
+                                <span class="product-price">${product.price} $</span>
+                            </div>
+                        </div>
+                    `;
+                    grid.insertAdjacentHTML('beforeend', productHtml);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produit — Boréal</title>
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- En-tête (Header) -->
+    <header>
+        <div>
+            <a href="index.html" class="logo">
+                <span class="logo-box">B</span>
+                <span>Boréal</span>
+            </a>
+        </div>
+        <div class="navlink">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="Boutique.html">Boutique</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="header-right">
+            <div class="Navinput">
+                <input type="search" placeholder="Rechercher...">
+            </div>
+            <div class="panierIcon">
+                <i></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Détail Produit -->
+    <section class="detail-container" id="product-detail-section">
+        <!-- Rempli par JavaScript -->
+        <p style="text-align: center; width: 100%; color: var(--text-muted); padding: 80px 0;">Chargement du produit...</p>
+    </section>
+
+    <!-- Produits suggérés -->
+    <section class="related-products">
+        <h3 class="related-title">Vous aimerez aussi</h3>
+        <div class="products-grid" id="related-grid">
+            <!-- Injecté par JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-quote">
+            <p>Le mot de la maison</p>
+            <h3>« Nous croyons à des vêtements que l'on garde dix ans, pas dix lavages. »</h3>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <span class="logo-box">B</span>
+                    <span>Boréal</span>
+                </a>
+                <p>Vêtements intemporels, taillés pour durer. Élégance discrète, confection responsable.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Boutique</h4>
+                <ul>
+                    <li><a href="Boutique.html?filter=nouveautes">Nouveautés</a></li>
+                    <li><a href="Boutique.html?filter=hauts">Hauts</a></li>
+                    <li><a href="Boutique.html?filter=vestes">Vestes</a></li>
+                    <li><a href="Boutique.html?filter=pantalons">Pantalons</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Maison</h4>
+                <ul>
+                    <li><a href="apropos.html">À propos</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="#">Livraison & Retours</a></li>
+                    <li><a href="#">CGV</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Les nouveautés et offres privées, une fois par mois.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Merci pour votre inscription !'); this.reset();">
+                    <input type="email" placeholder="Votre adresse email" required>
+                    <button type="submit">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Boréal — Tous droits réservés.</p>
+            <p>Créé avec élégance</p>
+        </div>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Récupérer l'ID du produit depuis l'URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+
+            // Variables de sélection (Taille et Quantité)
+            let selectedSize = 'M';
+            let selectedQuantity = 1;
+
+            const detailSection = document.getElementById('product-detail-section');
+            const relatedGrid = document.getElementById('related-grid');
+
+            // 2. Trouver le produit correspondant
+            const product = products.find(p => p.id === productId);
+
+            if (!product) {
+                detailSection.innerHTML = `
+                    <div style="text-align: center; width: 100%; padding: 60px 0;">
+                        <h2>Produit introuvable</h2>
+                        <p style="color: var(--text-muted); margin: 16px 0 30px 0;">Le produit recherché n'existe pas ou a été déplacé.</p>
+                        <a href="Boutique.html" class="hero-btn">Retourner à la boutique</a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Mettre à jour le titre de l'onglet du navigateur
+            document.title = `${product.name} — Boréal`;
+
+            // 3. Injecter les données du produit dans le DOM
+            detailSection.innerHTML = `
+                <div class="detail-img-container">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="detail-info-container">
+                    <div>
+                        <span class="detail-path">Accueil / ${product.category}</span>
+                        <h2 class="detail-title">${product.name}</h2>
+                    </div>
+                    <span class="detail-price">${product.price} $</span>
+                    <p class="detail-desc">${product.description}</p>
+                    
+                    <div class="detail-options">
+                        <!-- Sélection de Taille -->
+                        <div class="option-group">
+                            <label>Taille</label>
+                            <div class="size-selector">
+                                <button class="size-btn" data-size="S">S</button>
+                                <button class="size-btn active" data-size="M">M</button>
+                                <button class="size-btn" data-size="L">L</button>
+                                <button class="size-btn" data-size="XL">XL</button>
+                            </div>
+                        </div>
+
+                        <!-- Sélection de Quantité et Ajout au Panier -->
+                        <div class="option-group">
+                            <label>Quantité</label>
+                            <div class="detail-actions">
+                                <div class="quantity-selector">
+                                    <button class="quantity-btn" id="qty-minus">-</button>
+                                    <span class="quantity-val" id="qty-val">1</span>
+                                    <button class="quantity-btn" id="qty-plus">+</button>
+                                </div>
+                                <button class="add-to-cart-btn" id="add-to-cart-action">
+                                    <span>👜 Ajouter au panier</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 4. Gérer l'interactivité de la page de détail
+            
+            // Gestion des boutons de taille
+            const sizeBtns = detailSection.querySelectorAll('.size-btn');
+            sizeBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    sizeBtns.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    selectedSize = e.target.getAttribute('data-size');
+                });
+            });
+
+            // Gestion des boutons de quantité
+            const qtyValEl = detailSection.querySelector('#qty-val');
+            const btnMinus = detailSection.querySelector('#qty-minus');
+            const btnPlus = detailSection.querySelector('#qty-plus');
+
+            btnMinus.addEventListener('click', () => {
+                if (selectedQuantity > 1) {
+                    selectedQuantity--;
+                    qtyValEl.textContent = selectedQuantity;
+                }
+            });
+
+            btnPlus.addEventListener('click', () => {
+                selectedQuantity++;
+                qtyValEl.textContent = selectedQuantity;
+            });
+
+            // Bouton d'ajout au panier
+            const btnAddToCart = detailSection.querySelector('#add-to-cart-action');
+            btnAddToCart.addEventListener('click', () => {
+                // Appel de la méthode globale de cart.js
+                addToCart(product.id, selectedSize, selectedQuantity);
+            });
+
+            // 5. Afficher les produits suggérés
+            // On suggère des produits de la même catégorie (ou autres), en excluant le produit actuel
+            const recommendations = products
+                .filter(p => p.id !== product.id)
+                .slice(0, 4);
+
+            if (recommendations.length > 0) {
+                relatedGrid.innerHTML = '';
+                recommendations.forEach(rec => {
+                    const recHtml = `
+                        <div class="product-item">
+                            <a href="produit.html?id=${rec.id}">
+                                <div class="product-img-wrapper">
+                                    <img src="${rec.image}" alt="${rec.name}">
+                                </div>
+                            </a>
+                            <div class="product-label">
+                                <span class="product-category">${rec.category}</span>
+                                <a href="produit.html?id=${rec.id}">
+                                    <h3 class="product-title">${rec.name}</h3>
+                                </a>
+                                <span class="product-price">${rec.price} €</span>
+                            </div>
+                        </div>
+                    `;
+                    relatedGrid.insertAdjacentHTML('beforeend', recHtml);
+                });
+            } else {
+                document.querySelector('.related-products').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>
