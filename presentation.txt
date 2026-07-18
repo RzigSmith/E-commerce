@@ -1,0 +1,29 @@
+Monsieur le Président, Mesdames et Messieurs les membres du jury,
+
+Je vous présente aujourd'hui le projet portant sur la réalisation d'un prototype de site e‑commerce. Ce travail a pour objectif d'illustrer la conception et l'implémentation d'une boutique en ligne légère, entièrement côté client, permettant l'affichage d'un catalogue de produits, la consultation des fiches produits et la gestion d'un panier.
+
+Contexte et problématique
+Dans un contexte pédagogique, il est essentiel d'expérimenter les mécanismes fondamentaux du web marchand : organisation des ressources, interaction utilisateur et gestion d'un état (le panier). La problématique que nous avons traitée est la suivante : comment fournir une expérience d'achat basique et exploitable sans recourir à un back‑end, tout en conservant une architecture claire et un code accessible pour l'apprentissage ?
+
+Objectifs
+L'objectif général du projet était de développer un prototype fonctionnel de boutique permettant :
+- la présentation d'un catalogue de produits ;
+- l'accès à une fiche produit détaillée ;
+- l'ajout, la suppression et la visualisation d'articles dans un panier côté client.
+
+Méthodologie
+Le travail a suivi une démarche simple et structurée : inventaire des besoins, conception de l'architecture client‑only, implémentation HTML/CSS pour l'interface et JavaScript pour la logique de gestion des produits et du panier, puis tests manuels dans le navigateur. Les principaux fichiers modifiés ou créés se trouvent dans la racine et les dossiers `assets/css` et `assets/js`.
+
+Résultats obtenus
+Le prototype permet de naviguer entre les pages catalogue et fiche produit, d'ajouter des articles au panier et de consulter les éléments sélectionnés. La logique du panier est implémentée côté client, ce qui rend la solution immédiatement testable sans configuration serveur. Le code est volontairement simple pour faciliter la compréhension et la réutilisation.
+
+Apports et compétences développées
+Ce projet a permis de consolider des compétences en organisation de projet web, manipulation du DOM, gestion d'état côté client, et structuration de ressources statiques. Il constitue une base pédagogique pour aborder ensuite des architectures plus avancées (API, base de données, authentification).
+
+Limites et perspectives
+La solution actuelle est un prototype : elle ne propose pas de persistance serveur, d'authentification ni de processus de paiement. Les améliorations prioritaires sont l'ajout d'une API pour la persistance des commandes, l'intégration d'un système d'authentification et la mise en place d'un module de paiement simulé ou réel.
+
+Conclusion
+En synthèse, ce projet fournit un prototype pédagogique opérationnel qui illustre les concepts essentiels d'une boutique en ligne. Je suis prêt à répondre à vos questions et à détailler toute partie technique ou conceptuelle qui vous intéressera.
+
+Je vous remercie pour votre attention.
